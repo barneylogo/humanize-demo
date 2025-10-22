@@ -99,24 +99,27 @@ export default function Page() {
 
   useEffect(() => {
     // Check backend connection on mount
-    fetch("http://localhost:8000")
+    fetch("https://humanizer-chat-api.onrender.com")
       .then(() => setConnectionStatus("connected"))
       .catch(() => setConnectionStatus("error"));
   }, []);
 
   const handleStream = async (message: string, humanize: boolean) => {
     try {
-      const response = await fetch("http://localhost:8000/chat/stream", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message,
-          humanize,
-          persona: "default",
-        }),
-      });
+      const response = await fetch(
+        "https://humanizer-chat-api.onrender.com/chat/stream",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message,
+            humanize,
+            persona: "default",
+          }),
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Failed to fetch");
@@ -222,7 +225,7 @@ export default function Page() {
       const errorMessage = {
         role: "assistant" as const,
         content:
-          "Error: Could not connect to backend. Please ensure the FastAPI server is running on http://localhost:8000",
+          "Error: Could not connect to backend. Please ensure the FastAPI server is running on https://humanizer-chat-api.onrender.com",
         isComplete: true,
       };
 
@@ -239,16 +242,19 @@ export default function Page() {
     persona: string = "You are a friendly companion in a role-play chat"
   ) => {
     try {
-      const response = await fetch("http://localhost:8000/chat/compare", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message,
-          persona,
-        }),
-      });
+      const response = await fetch(
+        "https://humanizer-chat-api.onrender.com/chat/compare",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message,
+            persona,
+          }),
+        }
+      );
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -363,7 +369,7 @@ export default function Page() {
       const errorMessage = {
         role: "assistant" as const,
         content:
-          "❌ Error: Could not connect to backend. Please ensure the FastAPI server is running on http://localhost:8000",
+          "❌ Error: Could not connect to backend. Please ensure the FastAPI server is running on https://humanizer-chat-api.onrender.com",
         isComplete: true,
       };
 
